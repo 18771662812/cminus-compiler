@@ -1,0 +1,9 @@
+int main()
+{
+    // this is a single-line comment
+    int a;
+    /* this is a
+       multi-line comment */
+    a = 1;
+    /* unclosed comment
+}

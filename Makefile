@@ -1,13 +1,13 @@
 CC = gcc
 FLEX = flex
 BISON = bison
+CFLAGS = -Wall
+SRC = src
 
-# 默认目标
-parser: lex.l syntax.y
-	$(BISON) -d syntax.y
-	$(FLEX) lex.l
-	$(CC) syntax.tab.c lex.yy.c -o parser
+parser: $(SRC)/lex.l $(SRC)/syntax.y $(SRC)/ast.c $(SRC)/ast.h
+	$(BISON) -d $(SRC)/syntax.y -o $(SRC)/syntax.tab.c
+	$(FLEX) -o $(SRC)/lex.yy.c $(SRC)/lex.l
+	$(CC) $(CFLAGS) $(SRC)/syntax.tab.c $(SRC)/lex.yy.c $(SRC)/ast.c -o parser
 
-# 清理生成的中间文件和可执行文件
 clean:
-	rm -f parser lex.yy.c syntax.tab.c syntax.tab.h
+	rm -f parser $(SRC)/lex.yy.c $(SRC)/syntax.tab.c $(SRC)/syntax.tab.h
