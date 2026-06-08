@@ -12,6 +12,7 @@ int comment_depth = 0;
 
 %option noyywrap
 %option yylineno
+%option noinput nounput
 
 %x COMMENT
 
